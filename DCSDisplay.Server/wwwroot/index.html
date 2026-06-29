@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#000000">
+    <title>DCSDisplay</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>DCSDisplay</h1>
+        <p id="serverState">Connecting...</p>
+      </div>
+      <nav class="actions" aria-label="Dashboard actions">
+        <button id="flyModeButton" class="active">Fly</button>
+        <button id="editModeButton">Edit</button>
+        <button id="fullscreenButton">Fullscreen</button>
+        <button id="addGaugeButton">Gauge</button>
+        <button id="addLampButton">Lamp</button>
+        <button id="addRadarButton">Radar</button>
+        <button id="addButtonButton">Button</button>
+        <button id="resetButton">Reset</button>
+      </nav>
+    </header>
+
+    <main class="shell">
+      <aside class="sidepanel">
+        <section>
+          <h2>Aircraft</h2>
+          <label>
+            Profile
+            <select id="aircraftSelect"></select>
+          </label>
+          <div class="readout">
+            <span>Current</span>
+            <strong id="aircraftName">MiG-29A</strong>
+          </div>
+          <div class="readout">
+            <span>Source</span>
+            <strong id="sourceName">Simulated</strong>
+          </div>
+          <div id="systemList" class="chip-list"></div>
+        </section>
+
+        <section id="inspector" class="inspector">
+          <h2>Inspector</h2>
+          <label>
+            Label
+            <input id="widgetLabel" type="text" autocomplete="off">
+          </label>
+          <label>
+            Binding
+            <select id="widgetBinding">
+              <option value="fuel.totalKg">Fuel total</option>
+              <option value="flight.aoa">Angle of attack</option>
+              <option value="flight.gLoad">G load</option>
+              <option value="flight.iasKts">Airspeed</option>
+              <option value="flight.altitudeFt">Altitude</option>
+              <option value="engine.leftRpm">Left engine RPM</option>
+              <option value="engine.rightRpm">Right engine RPM</option>
+              <option value="warnings.masterCaution">Master caution</option>
+              <option value="radar.contacts">Radar contacts</option>
+              <option value="rwr.contacts">RWR contacts</option>
+              <option value="virtual.gearToggle">Virtual gear toggle</option>
+            </select>
+          </label>
+          <button id="deleteWidgetButton" class="danger">Delete Widget</button>
+        </section>
+      </aside>
+
+      <section class="dashboard-wrap" aria-label="Dashboard canvas">
+        <button id="kioskExitButton" class="kiosk-exit" aria-label="Exit fullscreen">Exit</button>
+        <div id="dashboard" class="dashboard"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
